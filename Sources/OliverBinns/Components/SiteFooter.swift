@@ -25,9 +25,10 @@ struct SiteFooter: Component {
                             .class("icon")
                         Text("obinns")
                     }.linkTarget(.blank)
+                    Link("Accessibility", url: "/accessibility/")
                 }
                 .class("footer-links")
-                .accessibilityLabel("Social links")
+                .accessibilityLabel("Footer")
             }.class("footer-content")
         }
     }

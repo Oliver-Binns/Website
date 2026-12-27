@@ -97,7 +97,9 @@ private struct OliverHTMLFactory: HTMLFactory {
             .global,
             .body {
                 PageLayout {
-                    Wrapper(page.body)
+                    Wrapper {
+                        Div { page.body }.class("post-content")
+                    }.class("post-page")
                 }
             }
         )
