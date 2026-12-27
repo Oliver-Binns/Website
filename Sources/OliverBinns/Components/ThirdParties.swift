@@ -2,16 +2,8 @@ import Plot
 import Publish
 
 extension Node where Context == HTML.DocumentContext {
-    /// The page's single `<head>`. This is Publish's `.head(for:on:)` plus the
-    /// site's fonts, theme colour, App Store banner and analytics. Adding
-    /// extra `.head(...)` nodes instead would output several `<head>` elements,
-    /// which is invalid HTML.
-    ///
-    /// The viewport comes from `.viewport(.accordingToDevice)`. It must not
-    /// set `maximum-scale` or `user-scalable`, so pinch-zoom keeps working
-    /// (WCAG 1.4.4).
-    ///
-    /// - parameter includeAnalytics: Load Google Analytics. Only item pages do.
+    /// Replaces Publish's `.head(for:on:)`, as adding to it with another `.head(...)`
+    /// would output a second `<head>` element.
     static func siteHead<T: Website>(for location: Location,
                                      on site: T,
                                      includeAnalytics: Bool = false) -> Node {
@@ -35,7 +27,6 @@ extension Node where Context == HTML.DocumentContext {
             .rssFeedLink(Path.defaultForRSSFeed.absoluteString, title: "Subscribe to \(site.name)"),
             .unwrap(location.imagePath ?? site.imagePath, { .socialImageLink(site.url(for: $0)) }),
 
-            // Instrument Serif (headings)
             .link(.rel(.preconnect), .href("https://fonts.googleapis.com")),
             .link(.rel(.preconnect), .href("https://fonts.gstatic.com"),
                   .attribute(named: "crossorigin", value: "")),
