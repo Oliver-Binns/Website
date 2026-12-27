@@ -18,23 +18,16 @@ struct PrettyLinkComponent: Component {
         Link(url: link.href) {
             Div {
                 if let image = link.image {
-                    // Decorative: the title and description name the link.
-                    Node<HTML.BodyContext>.img(
-                        .src(image),
-                        Attribute(name: "alt", value: "", ignoreIfValueIsEmpty: false)
-                    )
+                    Image(image)
+                        .attribute(named: "aria-hidden", value: "true")
                 }
                 Div {
-                    // Not a heading: these cards sit inside a post's text, so
-                    // a heading here would break the post's outline.
-                    Span(link.title).class("pretty-link-title")
+                    Paragraph(link.title).class("pretty-link-title")
                     Paragraph(link.description)
                 }
             }.class("pretty-link")
-            Span(" (opens in new tab)").class("visually-hidden")
         }
         .class("pretty-link-container")
         .linkTarget(.blank)
-        .attribute(named: "rel", value: "noopener")
     }
 }

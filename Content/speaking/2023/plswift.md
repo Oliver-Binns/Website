@@ -1,7 +1,7 @@
 ---
 date: 2023-05-31 00:00
 description: Speaker @ plSwift
-title: Speaker, plSwift
+title: Scaling Mobile during a Global Pandemic
 event: plSwift
 ---
 Spoke at plSwift about "Scaling Mobile during a Global Pandemic". While the UK was in the grip of the unprecedented global COVID-19 crisis, we developed and ran a suite of apps deployed across 12,000 centrally managed iPhones to increase testing capacity x100, while also reducing wait times for results.

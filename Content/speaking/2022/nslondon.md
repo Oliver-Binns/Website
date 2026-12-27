@@ -1,7 +1,7 @@
 ---
 date: 2022-07-06 18:30
 description: Speaker @ NSLondon
-title: Speaker, NSLondon
+title: Scaling Mobile during a Global Pandemic
 event: NSLondon
 ---
 While the UK was in the grip of the unprecedented global COVID-19 crisis, we developed and ran a suite of apps deployed across 12,000 centrally managed iPhones to increase testing capacity x100, while also reducing wait times for results.

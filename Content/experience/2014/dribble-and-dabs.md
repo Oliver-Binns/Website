@@ -1,6 +1,6 @@
 ---
 date: 2014-07-29 00:00
-description: Student @ The North Halifax Grammar School
+description: Web Developer @ Dribble & Dabs
 title: Web Developer, Dribble & Dabs
 period: Jun 2014 — Jul 2014
 ---

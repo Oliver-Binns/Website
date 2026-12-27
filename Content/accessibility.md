@@ -10,23 +10,30 @@ I want everyone to be able to use this website. It aims to meet the [Web Content
 
 - Every page has landmarks, a "Skip to main content" link and a logical heading structure.
 - Text has a contrast ratio of at least 7:1 against its background, in both light and dark mode, including code samples.
-- Everything works with a keyboard, with a clear focus indicator. Code samples can be scrolled with the arrow keys.
-- Buttons and links outside paragraphs are at least 44 by 44 pixels.
-- You can zoom to 400% and content reflows without scrolling sideways.
+- Everything works with a keyboard, with a clear focus outline. Code samples can be scrolled with the arrow keys.
+- Buttons and links outside sentences are at least 44 by 44 pixels.
+- You can zoom to 400% and pages reflow without scrolling sideways.
 - Links that open in a new tab say so.
-- Images have text alternatives. Nothing moves or plays automatically.
+- Images have text alternatives.
 
 ## Known limitations
 
-Some parts of the website don't meet level AAA yet:
+Some parts of the website don't meet the guidelines yet.
 
-- **Unusual words and abbreviations (WCAG 3.1.3 and 3.1.4):** posts use technical terms and abbreviations, such as API, CI and SDK, without definitions or expansions.
-- **Reading level (WCAG 3.1.5):** posts are written for software developers and don't have simpler versions. Each post has a short description on the [Writing](/posts/) page.
-- **Video (WCAG 1.2.6, 1.2.7 and 1.2.8):** embedded and linked talk videos don't have sign language interpretation, extended audio description or a full transcript.
-- **Images of text (WCAG 1.4.9):** some posts include screenshots of apps and developer tools. These show the interface being described, and their alternative text describes what they show.
+One doesn't meet level A:
+
+- **Moving content (WCAG 2.2.2):** the post about [building a Tube Status widget](/posts/tube-status-widget/) has an animated image that can't be paused.
+
+Others don't meet level AAA:
+
+- **Video (WCAG 1.2.6, 1.2.7 and 1.2.8):** videos of my talks don't have sign language interpretation, extended audio description or a full transcript.
+- **Images of text (WCAG 1.4.9):** some posts include screenshots of apps and developer tools. Their text alternatives describe what they show.
+- **Location (WCAG 2.4.8):** pages don't show where they sit within the website.
+- **Unusual words and abbreviations (WCAG 3.1.3 and 3.1.4):** posts use technical terms and abbreviations, such as API, CI and SDK, without explaining them.
+- **Reading level (WCAG 3.1.5):** posts are written for software developers and don't have simpler versions.
 
 ## Feedback
 
-If you find something on this website hard to use, please email [mail@oliverbinns.co.uk](mailto:mail@oliverbinns.co.uk) and I'll fix it.
+If you find something on this website hard to use, please email [mail@oliverbinns.co.uk](mailto:mail@oliverbinns.co.uk) and I'll do my best to fix it.
 
-This statement was last reviewed in November 2026.
+This statement was last reviewed in December 2026.

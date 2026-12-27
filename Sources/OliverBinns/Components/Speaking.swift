@@ -13,8 +13,8 @@ struct Speaking: Component {
     private static let allTalksURL = "https://github.com/obinns-dd/talks"
 
     var body: Component {
-        PageSection(id: "speaking") {
-            H2(section.title).id(PageSection.headingID(for: "speaking"))
+        PageSection(id: "speaking", label: section.title) {
+            H2(section.title)
             if !section.description.isEmpty {
                 Paragraph(section.description).class("section-intro")
             }
@@ -25,10 +25,9 @@ struct Speaking: Component {
                     .map(TalkCard.init))
             }.class("talks-grid")
             Paragraph {
-                ExternalLink(url: Self.allTalksURL) {
-                    Text("All talks, slides and resources on GitHub ")
-                    Decorative("→")
-                }
+                Link("All talks, slides and resources on GitHub",
+                     url: Self.allTalksURL)
+                    .linkTarget(.blank)
             }.class("talks-all")
         }
     }
@@ -41,42 +40,24 @@ private struct TalkCard: Component {
     /// badge updates whenever the site is rebuilt.
     private var isUpcoming: Bool { item.date > Date() }
 
-    /// The talk's Markdown body. Every card has links like "Watch the talk",
-    /// so each link also gets the talk's name as hidden text, e.g. "Watch the
-    /// talk: Building the Foundations", to make it unique (WCAG 2.4.9).
-    private var bodyHTML: String {
-        let title = item.title
-            .replacingOccurrences(of: "&", with: "&amp;")
-            .replacingOccurrences(of: "<", with: "&lt;")
-        return item.body.html.replacingOccurrences(
-            of: newTabWarningHTML,
-            with: "<span class=\"visually-hidden\">: \(title) (opens in new tab)</span>"
-        )
-    }
-
-    /// The talk's meta line reads e.g. "Leeds Mobile · Jun 2025": the venue
-    /// from `event` metadata plus the month and year of the (latest) date.
-    private static let monthYear: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "MMM yyyy"
-        return formatter
-    }()
-
     var body: Component {
         Article {
             if isUpcoming {
                 Span("Upcoming").class("talk-badge")
             }
             H3(item.title)
-            Paragraph {
-                if let event = item.metadata.event {
-                    Text("\(event) · ")
-                }
-                DateText(date: item.date, formatter: Self.monthYear)
-            }.class("talk-meta")
-            Div { Node<HTML.BodyContext>.raw(bodyHTML) }.class("talk-body")
+            Paragraph(item.eventAndMonth).class("talk-meta")
+            Div { item.body }.class("talk-body")
         }
         .class(isUpcoming ? "talk-card talk-card-featured" : "talk-card")
+    }
+}
+
+extension Item where Site == OliverBinns {
+    /// e.g. "Leeds Mobile · Jun 2025"
+    var eventAndMonth: String {
+        [metadata.event, DateFormatter.monthYear.string(from: date)]
+            .compactMap { $0 }
+            .joined(separator: " · ")
     }
 }
