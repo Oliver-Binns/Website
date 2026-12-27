@@ -18,10 +18,7 @@ let package = Package(
                  from: "0.3.0"),
 
         .package(url: "https://github.com/johnsundell/splashpublishplugin",
-                 from: "0.2.0"),
-
-        .package(url: "https://github.com/tanabe1478/YoutubePublishPlugin.git",
-                 from: "1.0.1")
+                 from: "0.2.0")
     ],
     targets: [
         .target(
@@ -35,7 +32,6 @@ let package = Package(
                 .product(name: "Publish", package: "publish"),
                 .product(name: "SplashPublishPlugin", package: "splashpublishplugin"),
                 .product(name: "ReadingTimePublishPlugin", package: "ReadingTimePublishPlugin"),
-                .product(name: "YoutubePublishPlugin", package: "YoutubePublishPlugin"),
                 "LinkPlugin"
             ]
         )

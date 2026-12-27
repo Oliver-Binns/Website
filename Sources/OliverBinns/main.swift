@@ -4,7 +4,6 @@ import Plot
 import Publish
 import ReadingTimePublishPlugin
 import SplashPublishPlugin
-import YoutubePublishPlugin
 
 // This type acts as the configuration for your website.
 struct OliverBinns: Website {
@@ -49,7 +48,7 @@ try OliverBinns()
     .publish(using: [
         .installPlugin(.splash(withClassPrefix: "")),
         .installPlugin(.focusableCodeBlocks),
-        .installPlugin(.youtube()),
+        .installPlugin(.youtubeVideos),
         .installPlugin(.links()),
         .installPlugin(.externalLinksInNewTab),
 

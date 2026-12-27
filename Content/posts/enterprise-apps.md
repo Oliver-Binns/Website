@@ -17,6 +17,7 @@ For publicly available apps, user experience is often make or break; the App Sto
 Here’s a great clip from Steve Jobs talking about exactly this issue:
 
 > youtube https://www.youtube.com/watch?v=MLvvzktuVY8
+> title Steve Jobs at D8 Conference, 2010
 
 _Steve Jobs at D8 Conference, 2010_
 
