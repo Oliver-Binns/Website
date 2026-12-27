@@ -11,7 +11,6 @@ extension Node where Context == HTML.DocumentContext {
 
     private static var theme: Node<Context> {
         .head(
-            .meta(.name("viewport"), .content("width=device-width, initial-scale=1, maximum-scale=1")),
             .meta(.name("theme-color"), .content("#F5C518"))
         )
     }
