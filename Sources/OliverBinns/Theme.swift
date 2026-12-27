@@ -114,119 +114,15 @@ private struct OliverHTMLFactory: HTMLFactory {
     }
 }
 
-private struct PageLayout: Component {
-    @ComponentBuilder let content: () -> Component
-
-    var body: Component {
-        ComponentGroup {
-            Link("Skip to main content", url: "#main").class("skip-link")
-            SiteHeader()
-            // The tabindex lets the skip link move keyboard focus, not just scroll.
-            Main { content() }
-                .id("main")
-                .attribute(named: "tabindex", value: "-1")
-            SiteFooter()
-        }
-    }
-}
-
-private struct SiteHeader: Component {
-    var body: Component {
-        Header {
-            Wrapper {
-                Link("Oliver Binns", url: "/").class("site-title")
-                Navigation {
-                    Link("Highlights", url: "/#highlights")
-                    Link("Apps", url: "/#apps")
-                    Link("Speaking", url: "/#speaking")
-                    Link("Experience", url: "/#experience")
-                    Link("Writing", url: "/#writing")
-                }
-                .class("nav-links")
-                .accessibilityLabel("Primary")
-                Link("Get in touch", url: "mailto:mail@oliverbinns.co.uk")
-                    .class("btn btn-dark")
-            }.class("header-content")
-        }
-    }
-}
-
-/// A full list of a section's items (e.g. every post on `/posts/`), in the
-/// same style as the homepage Writing list, with each item's description.
-private struct ItemList: Component {
-    var items: [Item<OliverBinns>]
-    /// Only posts have meaningful dates; other sections' dates just set order.
-    var showsDates: Bool
-
-    var body: Component {
-        List(items) { item in
-            ListItem {
-                Div {
-                    Link(item.title, url: item.path.absoluteString)
-                        .class("post-link")
-                    if !item.description.isEmpty {
-                        Paragraph(item.description).class("post-description")
-                    }
-                }
-                if showsDates {
-                    Span(item.listMeta).class("post-meta")
-                }
-            }
-        }
-        .class("post-list")
+extension Item<OliverBinns>: @retroactive Comparable {
+    public static func < (lhs: Publish.Item<Site>, rhs: Publish.Item<Site>) -> Bool {
+        lhs.date > rhs.date
     }
 }
 
 private extension Item where Site == OliverBinns {
-    /// e.g. "24 May 2025 · Terraform, Google Play"
-    var listMeta: String {
-        let tagList = tags.map(\.string).joined(separator: ", ")
-        return [DateFormatter.dayMonthYear.string(from: date), tagList]
-            .filter { !$0.isEmpty }
-            .joined(separator: " · ")
-    }
-
     /// e.g. "24 May 2025 · 12 min read"
     var byline: String {
         "\(DateFormatter.dayMonthYear.string(from: date)) · \(readingTime.minutes) min read"
-    }
-}
-
-private struct SiteFooter: Component {
-    var body: Component {
-        Footer {
-            Wrapper {
-                Div {
-                    H2("Let's talk mobile.")
-                    Link("mail@oliverbinns.co.uk", url: "mailto:mail@oliverbinns.co.uk")
-                        .class("footer-email")
-                }
-                Navigation {
-                    Link(url: "https://www.github.com/oliver-binns") {
-                        Image(url: "/Images/github.svg", description: "GitHub Logo")
-                            .class("icon")
-                        Text("oliver-binns")
-                    }.linkTarget(.blank)
-                    Link(url: "https://bsky.app/profile/oliverbinns.co.uk") {
-                        Image(url: "/Images/bluesky.svg", description: "Bluesky Logo")
-                            .class("icon")
-                        Text("oliverbinns.co.uk")
-                    }.linkTarget(.blank)
-                    Link(url: "https://www.linkedin.com/in/obinns/") {
-                        Image(url: "/Images/in.svg", description: "LinkedIn Logo")
-                            .class("icon")
-                        Text("obinns")
-                    }.linkTarget(.blank)
-                }
-                .class("footer-links")
-                .accessibilityLabel("Social links")
-            }.class("footer-content")
-        }
-    }
-}
-
-extension Item<OliverBinns>: @retroactive Comparable {
-    public static func < (lhs: Publish.Item<Site>, rhs: Publish.Item<Site>) -> Bool {
-        lhs.date > rhs.date
     }
 }
