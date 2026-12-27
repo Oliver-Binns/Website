@@ -71,13 +71,12 @@ private struct OliverHTMLFactory: HTMLFactory {
                             Article {
                                 Div {
                                     H1(item.title)
-                                    if let byline = item.byline {
-                                        Paragraph(byline).class("post-byline")
+                                    // Other sections' dates are only used for
+                                    // ordering, so only posts show a byline.
+                                    if item.sectionID == .posts {
+                                        Paragraph(item.byline).class("post-byline")
                                     }
                                     item.content.body
-                                    if item.sectionID == .speaking {
-                                        TalkLinks(item: item)
-                                    }
                                 }
                                 .class("content")
                                 .class("post-content")
@@ -122,12 +121,8 @@ extension Item<OliverBinns>: @retroactive Comparable {
 }
 
 private extension Item where Site == OliverBinns {
-    var byline: String? {
-        switch sectionID {
-        case .posts: "\(DateFormatter.dayMonthYear.string(from: date)) · \(readingTime.minutes) min read"
-        case .speaking: eventAndMonth
-        case .experience: metadata.period
-        case .apps: nil
-        }
+    /// e.g. "24 May 2025 · 12 min read"
+    var byline: String {
+        "\(DateFormatter.dayMonthYear.string(from: date)) · \(readingTime.minutes) min read"
     }
 }

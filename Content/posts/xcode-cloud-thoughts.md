@@ -65,7 +65,7 @@ swiftlint --strict $CI_WORKSPACE
 
 When running SwiftLint on the CI, I use the strict flag. This ensures that the whole team are following the code-style when merging into shared branches and prevents our project from building up with a large number of warnings, which may prevent more important issues from being surfaced.
 
-![A meme from the TV show, "The Office". A woman is shown two pieces of paper one saying "compiled successfully" and another saying "compiled with warnings". There is a subtitle saying "Corporate needs you to find the differences between this picture and this picture". The woman, who is labelled "developers" responds: "they're the same picture".](../../Images/warnings.jpg)
+![A meme from the TV show, “The Office”. A woman is shown two pieces of paper one saying “compiled successfully” and another saying “compiled with warnings”. There is a subtitle saying “Corporate needs you to find the differences between this picture and this picture”. The woman, who is labelled “developers” responds: “they're the same picture”.](../../Images/warnings.jpg)
 
 #### Fastlane
 
@@ -141,7 +141,7 @@ Perhaps this isn’t surprising from Apple, but the easy setup comes with the co
 Swift as a general purpose language is growing in popularity even outside of the Apple ecosystem. It’s being used to create server-side APIs in production by many companies around the world. Xcode Cloud is designed with Apple Platforms in mind but unfortunately, for the moment, this is limited to iOS, macOS, tvOS and watchOS apps. If you’re using something like Vapor to build your backend API, you’ll be greeted by this “No Apps or Frameworks” message. If you’re making use of (and paying for!) another CI/CD provider, then it’s probably harder to justify having two different solutions, but once Apple announce the pricing we’ll be able to know for sure.
 
 
-![Xcode window. The sidebar is set to show Cloud builds with a message reading "No Apps or Frameworks". The code editor shows a file called route.swiftsw with a basic Hello World implementation.](../../Images/vapor-xcodecloud.png)
+![Xcode window. The sidebar is set to show Cloud builds with a message reading “No Apps or Frameworks”. The code editor shows a file called routes.swift with a basic Hello World implementation.](../../Images/vapor-xcodecloud.png)
 *A Hello World Vapor Swift App, Xcode Cloud builds are unavailable.*
 
 ## Summary

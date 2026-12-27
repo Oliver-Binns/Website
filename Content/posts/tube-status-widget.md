@@ -396,7 +396,7 @@ struct SingleLineWidget: Widget {
 
 It works! We can use our intents to select a particular tube line for our widget to display:
 
-![iPhone 7 homescreen with tube status widget prent. The selected tube line is being changed from Bakerloo (default) to the Northern line. Animated gif.](../../Images/widget-intent.gif)
+![iPhone 7 home screen with Tube Status widgets. The selected tube line is being changed from Bakerloo (default) to the Northern line. Animated gif.](../../Images/widget-intent.gif)
 _Use intents to select a Tube Line_
 
 ## More Resources

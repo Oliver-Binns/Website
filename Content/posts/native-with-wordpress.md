@@ -28,7 +28,7 @@ Native apps feel more intuitive to users as they tend to follow the UI standards
 
 For starters, this app makes the most of the accessibility features in iOS by providing support for Dynamic Type and VoiceOver, as well as giving users the ability to read posts while they are offline. You can see from these images that the iOS app obeys the user’s dynamic type choice while the web app displays text at the default size.
 
-|![An iPhone 12 showing the Safari app with oliverbinns.co.uk loaded to the blog post "Constructing Data with Swift Function Builders"](../../Images/blog-safari.png)_Blog post viewed on the web in Safari_|![An iPhone 12 showing the Oliver Binns app open displaying the blog post "Constructing Data with Swift Function Builders"](../../Images/blog-native.png)_Blog post viewed in the native iOS app_|
+|![An iPhone 12 showing the Safari app with oliverbinns.co.uk loaded to the blog post “Constructing Data with Swift Function Builders”](../../Images/blog-safari.png)_Blog post viewed on the web in Safari_|![An iPhone 12 showing the Oliver Binns app open displaying the blog post “Constructing Data with Swift Function Builders”](../../Images/blog-native.png)_Blog post viewed in the native iOS app_|
 
 
 While it is possible to support [dynamic type](https://useyourloaf.com/blog/using-dynamic-type-with-web-views/) on the web, we don’t get as much control over it, nor as much given for free as we do using the iOS SDK.
@@ -245,7 +245,7 @@ struct SwiftUILabel: UIViewRepresentable {
 
 Great, now let's run it:
 
-![An white iPhone 7. On the screen is an app showing a blog post. Title: Project setup, Widgets cannot be provided standalone, so we will need to start with a boilerplate app. Here we will setup a new Xcode project and produce a basic app. If you are a seasoned app developer, you may want to skip to the "Your First Widget" section.](../../Images/bold-italic.png)
+![A white iPhone 7. On the screen is an app showing a blog post. Title: Project setup, Widgets cannot be provided standalone, so we will need to start with a boilerplate app. Here we will setup a new Xcode project and produce a basic app. If you are a seasoned app developer, you may want to skip to the “Your First Widget” section.](../../Images/bold-italic.png)
 _HTML mark-up rendered as a UILabel within SwiftUI._
 
 It works! Our text appears bold, italic, underlined and even in a monospaced font as we would expect. We even get support for numbered and un-numbered bulletpoints.
