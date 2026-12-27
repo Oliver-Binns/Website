@@ -244,6 +244,8 @@ footer {
 .footer-email, .footer-email:hover, .footer-email:visited { color: var(--color-accent); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
 .footer-links a { display: inline-flex; align-items: center; gap: 8px; }
+.footer-legal { flex-basis: 100%; border-top: 1px solid rgb(255 255 255 / 20%); padding-top: 12px; }
+.footer-legal a { display: inline-block; align-content: center; min-height: 44px; }
 footer a, footer a:hover, footer a:visited { color: var(--color-paper); }
 footer .icon { filter: brightness(0) invert(1); margin-top: 0; }
 .wrapper { max-width:1000px; margin:auto; }
