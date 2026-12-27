@@ -5,14 +5,13 @@ import Plot
 /// CTA buttons, social links, and profile photo.
 struct Hero: Component {
     var body: Component {
-        PageSection(id: "top") {
+        PageSection(id: "top", label: "Introduction") {
             Div {
                 Div {
                     Paragraph("Associate Director, Deloitte Digital")
                         .class("eyebrow")
 
                     H1("Lead mobile developer building apps used by millions.")
-                        .id(PageSection.headingID(for: "top"))
 
                     Paragraph("""
                     I lead teams building high-profile mobile apps, and I'm happiest deep in native iOS. \

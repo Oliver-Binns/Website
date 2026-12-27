@@ -8,8 +8,8 @@ struct Apps: Component {
     let section: Section<OliverBinns>
 
     var body: Component {
-        PageSection(id: "apps") {
-            H2(section.title).id(PageSection.headingID(for: "apps"))
+        PageSection(id: "apps", label: section.title) {
+            H2(section.title)
             if !section.description.isEmpty {
                 Paragraph(section.description).class("section-intro")
             }

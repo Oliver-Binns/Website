@@ -13,8 +13,8 @@ struct Speaking: Component {
     private static let allTalksURL = "https://github.com/obinns-dd/talks"
 
     var body: Component {
-        PageSection(id: "speaking") {
-            H2(section.title).id(PageSection.headingID(for: "speaking"))
+        PageSection(id: "speaking", label: section.title) {
+            H2(section.title)
             if !section.description.isEmpty {
                 Paragraph(section.description).class("section-intro")
             }
@@ -40,8 +40,14 @@ private struct TalkCard: Component {
     /// badge updates whenever the site is rebuilt.
     private var isUpcoming: Bool { item.date > Date() }
 
-    /// The talk's meta line reads e.g. "Leeds Mobile · Jun 2025": the venue
-    /// from `event` metadata plus the month and year of the (latest) date.
+    /// e.g. "Leeds Mobile · Jun 2025": the venue from `event` metadata plus
+    /// the month and year of the talk's (latest) date.
+    private var meta: String {
+        [item.metadata.event, Self.monthYear.string(from: item.date)]
+            .compactMap { $0 }
+            .joined(separator: " · ")
+    }
+
     private static let monthYear: DateFormatter = {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -55,12 +61,7 @@ private struct TalkCard: Component {
                 Span("Upcoming").class("talk-badge")
             }
             H3(item.title)
-            Paragraph {
-                if let event = item.metadata.event {
-                    Text("\(event) · ")
-                }
-                DateText(date: item.date, formatter: Self.monthYear)
-            }.class("talk-meta")
+            Paragraph(meta).class("talk-meta")
             Div { item.body }.class("talk-body")
         }
         .class(isUpcoming ? "talk-card talk-card-featured" : "talk-card")
