@@ -199,7 +199,7 @@ header .btn-dark, header .btn-dark:visited, header .btn-dark:hover { color: var(
         flex-wrap: nowrap;
         justify-content: space-between;
         gap: 14px;
-        align-self: stretch;
+        width: 100%;
         font-size: 14px;
         overflow-x: auto;
         /* Room for focus outlines, which the scrolling would otherwise clip. */
