@@ -49,7 +49,7 @@ try OliverBinns()
     .publish(using: [
         .installPlugin(.splash(withClassPrefix: "")),
         .installPlugin(.focusableCodeBlocks),
-        .installPlugin(.youtube()),
+        .installPlugin(.youtube(renderer: TitledYoutubeRenderer())),
         .installPlugin(.links()),
         .installPlugin(.externalLinksInNewTab),
 
