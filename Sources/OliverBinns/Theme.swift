@@ -16,7 +16,8 @@ private struct OliverHTMLFactory: HTMLFactory {
                        context: PublishingContext<OliverBinns>) throws -> HTML {
         HTML(
             .lang(context.site.language),
-            .siteHead(for: index, on: context.site),
+            .head(for: index, on: context.site),
+            .global,
             .body {
                 SiteHeader()
 
@@ -41,7 +42,8 @@ private struct OliverHTMLFactory: HTMLFactory {
                          context: PublishingContext<Site>) throws -> HTML {
         HTML(
             .lang(context.site.language),
-            .siteHead(for: section, on: context.site),
+            .head(for: section, on: context.site),
+            .global,
             .body {
                 SiteHeader()
                 Wrapper {
@@ -61,7 +63,8 @@ private struct OliverHTMLFactory: HTMLFactory {
                       context: PublishingContext<OliverBinns>) throws -> HTML {
         HTML(
             .lang(context.site.language),
-            .siteHead(for: item, on: context.site, includeAnalytics: true),
+            .head(for: item, on: context.site),
+            .global,
             .body(
                 .class("item-page"),
                 .components {
@@ -83,7 +86,8 @@ private struct OliverHTMLFactory: HTMLFactory {
                     }.class("post-page")
                     SiteFooter()
                 }
-            )
+            ),
+            .scripts
         )
     }
 
@@ -91,7 +95,8 @@ private struct OliverHTMLFactory: HTMLFactory {
                       context: PublishingContext<OliverBinns>) throws -> HTML {
         HTML(
             .lang(context.site.language),
-            .siteHead(for: page, on: context.site),
+            .head(for: page, on: context.site),
+            .global,
             .body {
                 SiteHeader()
                 Wrapper(page.body)
