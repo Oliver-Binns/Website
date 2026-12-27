@@ -31,10 +31,11 @@ struct Highlights: Component {
 
     var body: Component {
         PageSection(id: "highlights", label: "Highlights") {
+            H2("Highlights").class("visually-hidden")
             Div {
                 ComponentGroup(members: Self.items.map { item in
                     Div {
-                        Div { Text(item.title) }.class("highlight-title")
+                        H3(item.title).class("highlight-title")
                         Div { Text(item.description) }.class("highlight-description")
                     }.class("highlight-card")
                 })

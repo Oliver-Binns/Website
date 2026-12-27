@@ -22,7 +22,7 @@ struct PrettyLinkComponent: Component {
                         .attribute(named: "aria-hidden", value: "true")
                 }
                 Div {
-                    H1(link.title)
+                    Paragraph(link.title).class("pretty-link-title")
                     Paragraph(link.description)
                 }
             }.class("pretty-link")
