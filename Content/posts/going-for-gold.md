@@ -280,7 +280,7 @@ Since we’ve already done the cross-platform work to make our shared framework 
 * Implement the app declaration, we can actually use exactly the same declaration (watchOS: `TubeStatusApp.swift`) that we used for the watch above.
 * Build and run!
 
-![Screenshot of a TV displaying statuses for the London Underground. Bakerloo Line, Central and Circle lines are shown all running "Special Service". District Line is part suspended. A short description is shown for each line](../../Images/tvOS-tube-fullstatus.png)
+![Screenshot of a TV displaying statuses for the London Underground. Bakerloo Line, Central and Circle lines are shown all running “Special Service”. District Line is part suspended. A short description is shown for each line](../../Images/tvOS-tube-fullstatus.png)
 
 _Tube Status app running on tvOS—only four lines are visible_
 
