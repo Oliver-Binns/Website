@@ -8,8 +8,8 @@ struct Apps: Component {
     let section: Section<OliverBinns>
 
     var body: Component {
-        PageSection(id: "apps") {
-            H2(section.title).id(PageSection.headingID(for: "apps"))
+        PageSection(id: "apps", label: section.title) {
+            H2(section.title)
             if !section.description.isEmpty {
                 Paragraph(section.description).class("section-intro")
             }
@@ -62,13 +62,14 @@ private struct AppCard: Component {
             }.class("app-header")
             Paragraph(item.description)
             if let link = item.metadata.link {
-                let text = item.metadata.linkText ?? item.title
+                let appLink = Link(item.metadata.linkText ?? item.title, url: link)
+                    .class("app-link")
                 // External links (e.g. the App Store) open in a new tab;
                 // `mailto:` links don't need to.
                 if link.hasPrefix("http") {
-                    ExternalLink(text, url: link).class("app-link")
+                    appLink.linkTarget(.blank)
                 } else {
-                    Link(text, url: link).class("app-link")
+                    appLink
                 }
             }
         }
