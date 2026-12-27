@@ -45,7 +45,7 @@ Text(update.line.displayName)
     .background(update.line.color)
 ```
 
-![Bakerloo line status in light mode. The line name is white text on a brown background, next to a warning icon and "Special Service" in black on a white background.](../../Images/bakerloo-light.png) ![Bakerloo line status in dark mode. The line name is still white text on a brown background, and "Special Service" is now white on a black background.](../../Images/bakerloo-dark.png)
+![Bakerloo line status in light mode. The line name is white text on a brown background, next to a warning icon and “Special Service” in black on a white background.](../../Images/bakerloo-light.png) ![Bakerloo line status in dark mode. The line name is still white text on a brown background, and “Special Service” is now white on a black background.](../../Images/bakerloo-dark.png)
 
 TL;DR: Only use white and black when the colours should remain the same between dark and light modes.
 
