@@ -39,18 +39,11 @@ extension Node where Context == HTML.DocumentContext {
         ))
     }
 
-    private static var juxtapose: Node<Context> {
-        .head(
-            .script(.src("https://cdn.knightlab.com/libs/juxtapose/latest/js/juxtapose.min.js")),
-            .link(.rel(.stylesheet), .href("https://cdn.knightlab.com/libs/juxtapose/latest/css/juxtapose.css"))
-        )
-    }
-
     static var global: Node<Context> {
         .group([displayFont, theme, appStore])
     }
 
     static var scripts: Node<Context> {
-        .group([googleAnalytics, juxtapose])
+        googleAnalytics
     }
 }
