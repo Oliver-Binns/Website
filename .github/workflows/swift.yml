@@ -23,6 +23,7 @@ jobs:
       with:
         name: Site
         path: Output/
+        include-hidden-files: true
 
   deploy:
     runs-on: ubuntu-latest
