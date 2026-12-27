@@ -13,7 +13,7 @@ struct Speaking: Component {
     private static let allTalksURL = "https://github.com/obinns-dd/talks"
 
     var body: Component {
-        PageSection(id: "speaking") {
+        PageSection(id: "speaking", label: section.title) {
             H2(section.title)
             if !section.description.isEmpty {
                 Paragraph(section.description).class("section-intro")

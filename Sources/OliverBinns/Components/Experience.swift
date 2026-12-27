@@ -16,7 +16,7 @@ struct Experience: Component {
     }
 
     var body: Component {
-        PageSection(id: "experience") {
+        PageSection(id: "experience", label: section.title) {
             H2(section.title)
             Div {
                 ComponentGroup(members: featuredRoles.map(RoleSummary.init))

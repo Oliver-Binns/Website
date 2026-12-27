@@ -11,7 +11,7 @@ struct Writing: Component {
     private static let maxPosts = 3
 
     var body: Component {
-        PageSection(id: "writing") {
+        PageSection(id: "writing", label: section.title) {
             H2(section.title)
             List(section.items.sorted { $0.date > $1.date }.prefix(Self.maxPosts)) { post in
                 ListItem {

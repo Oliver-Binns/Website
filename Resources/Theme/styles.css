@@ -36,6 +36,21 @@
 /* Leave room for the sticky header (under 80px at every width) when jumping
    to a section (e.g. /#apps). */
 html { scroll-padding-top: 88px; }
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 10;
+    padding: 12px 20px;
+    background: var(--color-ink);
+    color: var(--color-paper) !important;
+    font-weight: 600;
+    border-radius: 0 0 12px 12px;
+}
+.skip-link:focus { top: 0; }
+main:focus { outline: none; }
+
 .section:nth-of-type(even) { background: var(--color-bg-alt); }
 
 .hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }

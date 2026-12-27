@@ -5,7 +5,7 @@ import Plot
 /// CTA buttons, social links, and profile photo.
 struct Hero: Component {
     var body: Component {
-        PageSection(id: "top") {
+        PageSection(id: "top", label: "Introduction") {
             Div {
                 Div {
                     Paragraph("Associate Director, Deloitte Digital")

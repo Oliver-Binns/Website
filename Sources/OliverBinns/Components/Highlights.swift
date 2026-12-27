@@ -30,7 +30,7 @@ struct Highlights: Component {
     ]
 
     var body: Component {
-        PageSection(id: "highlights") {
+        PageSection(id: "highlights", label: "Highlights") {
             Div {
                 ComponentGroup(members: Self.items.map { item in
                     Div {
