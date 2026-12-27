@@ -25,7 +25,7 @@ struct Speaking: Component {
                     .map(TalkCard.init))
             }.class("talks-grid")
             Paragraph {
-                Link("All talks, slides and resources on GitHub →",
+                Link("All talks, slides and resources on GitHub",
                      url: Self.allTalksURL)
                     .linkTarget(.blank)
             }.class("talks-all")

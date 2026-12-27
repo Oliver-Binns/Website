@@ -60,6 +60,16 @@ html { scroll-padding-top: 88px; }
 .skip-link:focus { top: 0; }
 main:focus { outline: none; }
 
+/* The text after the slash is what screen readers announce. */
+a[target="_blank"]:not(.pretty-link-container)::after,
+.pretty-link-title::after {
+    content: "\2197" / "(opens in new tab)";
+    display: inline-block;
+    margin-left: 0.2em;
+    font-size: 0.85em;
+}
+.hero-socials a[target="_blank"]::after, .footer-links a[target="_blank"]::after { margin-left: -4px; }
+
 .section:nth-of-type(even) { background: var(--color-bg-alt); }
 
 .hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
