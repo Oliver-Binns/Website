@@ -64,6 +64,12 @@ header :focus-visible, .skip-link:focus-visible { outline-color: var(--color-ink
 footer :focus-visible { outline-color: var(--color-accent); }
 main:focus { outline: none; }
 
+.site-title, .nav-links a, .hero-socials a, .app-link, .talk-body p:last-child a, .talks-all a, .post-link, .posts-all a, .footer-email, .footer-links a {
+    display: inline-block;
+    align-content: center;
+    min-height: 44px;
+}
+
 /* The text after the slash is what screen readers announce. */
 a[target="_blank"]:not(.pretty-link-container)::after,
 .pretty-link-title::after {
@@ -140,7 +146,7 @@ a[target="_blank"]:not(.pretty-link-container)::after,
 .experience-earlier-body p { margin: 12px 0 0; color: var(--color-text-soft); }
 
 .post-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--color-border); }
-.post-list li { padding: 16px 0; border-bottom: 1px solid var(--color-border); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.post-list li { padding: 8px 0; border-bottom: 1px solid var(--color-border); display: flex; flex-wrap: wrap; gap: 0 24px; justify-content: space-between; align-items: baseline; }
 .post-link, .post-link:visited, .post-link:hover { font-weight: 600; color: var(--color-text); text-decoration: underline; }
 .post-meta { color: var(--color-text-muted); font-size: 14px; }
 .posts-all { margin: 20px 0 0; font-weight: 600; }
@@ -184,7 +190,8 @@ header {
     gap: 12px;
 }
 .site-title { font-size: 27px; line-height: 1; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+.nav-links a { min-width: 44px; text-align: center; }
 header a:not(.btn), header a:not(.btn):visited, header a:not(.btn):hover { color: var(--color-ink); }
 header .btn-dark, header .btn-dark:visited, header .btn-dark:hover { color: var(--color-paper); }
 
@@ -192,19 +199,20 @@ header .btn-dark, header .btn-dark:visited, header .btn-dark:hover { color: var(
    second row, without "Get in touch" (it's in the footer). The links scroll
    sideways if a very narrow screen can't fit them. */
 @media (max-width: 720px) {
-    header { padding: 10px 0 0; }
-    .header-content { flex-direction: column; align-items: flex-start; gap: 4px; }
+    html { scroll-padding-top: 116px; }
+    header { padding: 0; }
+    .header-content { flex-direction: column; align-items: flex-start; gap: 0; }
     .header-content .btn { display: none; }
     .nav-links {
         flex-wrap: nowrap;
         justify-content: space-between;
-        gap: 14px;
-        align-self: stretch;
+        gap: 4px;
+        width: 100%;
         font-size: 14px;
         overflow-x: auto;
         /* Room for focus outlines, which the scrolling would otherwise clip. */
         margin: 0 -6px;
-        padding: 6px 6px 10px;
+        padding: 6px;
         white-space: nowrap;
         scrollbar-width: none;
     }
@@ -298,25 +306,17 @@ footer .icon { filter: brightness(0) invert(1); margin-top: 0; }
     text-align: center;
 }
 
-/* The <pre> is the scroll container: it's focusable (see
-   Plugin.accessibleCodeBlocks), so keyboard users can scroll it with the
-   arrow keys (WCAG 2.1.1). */
-pre {
-    margin: 24px 0;
-    background-color: #1a1a1a;
-    padding: 16px 20px;
-    border-radius: 12px;
-    overflow-x: auto;
-}
+pre { margin: 24px 0; }
 pre code {
     font-family: Menlo, Consolas, "Liberation Mono", monospace !important;
     font-size: 15px;
-    line-height: 1.6;
     color: #A9BCBC;
     display: block;
-    padding: 0;
-    background: none;
-    border-radius: 0;
+    background-color: #1a1a1a;
+    padding: 16px 20px;
+    border-radius: 12px;
+    line-height: 1.6;
+    overflow-x: auto;
 }
 
 /* Inline code */
@@ -395,7 +395,7 @@ a .pretty-link .pretty-link-title { margin: 0 0 6px; font-size: 18px; font-weigh
 }
 
 @media (prefers-color-scheme: dark) {
-    pre { background-color: var(--color-bg-alt); }
+    pre code { background-color: var(--color-bg-alt); }
     code { color: var(--color-text); }
 }
 

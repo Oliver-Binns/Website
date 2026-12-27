@@ -48,8 +48,8 @@ struct OliverBinns: Website {
 try OliverBinns()
     .publish(using: [
         .installPlugin(.splash(withClassPrefix: "")),
-        .installPlugin(.accessibleCodeBlocks),
-        .installPlugin(.youtube(renderer: AccessibleYoutubeRenderer())),
+        .installPlugin(.focusableCodeBlocks),
+        .installPlugin(.youtube()),
         .installPlugin(.links()),
         .installPlugin(.externalLinksInNewTab),
 
