@@ -57,6 +57,7 @@ try OliverBinns()
 
         .installPlugin(.readingTime()),
         .generateHTML(withTheme: .oliver),
+        .removeHomepageOnlyPages,
 
         .copyResources(at: "Resources/Theme/Images", to: "Images"),
         .copyResources(at: "Images", to: "Images"),
