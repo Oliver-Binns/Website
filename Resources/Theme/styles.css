@@ -37,6 +37,15 @@
    to a section (e.g. /#apps). */
 html { scroll-padding-top: 88px; }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .skip-link {
     position: absolute;
     left: 16px;
@@ -75,7 +84,7 @@ main:focus { outline: none; }
 
 .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .highlight-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 24px; }
-.highlight-title { font-size: 42px; line-height: 1.1; }
+.highlight-title { margin: 0; font-size: 42px; line-height: 1.1; }
 .highlight-description { color: var(--color-text-muted); }
 
 .section h2 { margin: 0 0 8px; font-size: 44px; line-height: 1.1; }
@@ -343,8 +352,8 @@ code {
 .pretty-link div:only-child { grid-column: 2; }
 .pretty-link div { display: inline; }
 .post-content .pretty-link img { width: 160px; margin: 0; border-radius: 10px; }
-a .pretty-link h1 { margin: 0 0 6px; font-family: var(--font-body); font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: 0; color: var(--color-text); }
 a .pretty-link p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--color-text-muted); }
+a .pretty-link .pretty-link-title { margin: 0 0 6px; font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--color-text); }
 .post-content a.pretty-link-container,
 .post-content a.pretty-link-container:visited { text-decoration: none; }
 .post-content a.pretty-link-container:hover .pretty-link { border-color: var(--color-accent); }
