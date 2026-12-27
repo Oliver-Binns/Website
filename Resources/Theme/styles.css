@@ -58,6 +58,10 @@ html { scroll-padding-top: 88px; }
     border-radius: 0 0 12px 12px;
 }
 .skip-link:focus { top: 0; }
+
+:focus-visible { outline: 3px solid var(--color-text); outline-offset: 3px; }
+header :focus-visible, .skip-link:focus-visible { outline-color: var(--color-ink); }
+footer :focus-visible { outline-color: var(--color-accent); }
 main:focus { outline: none; }
 
 /* The text after the slash is what screen readers announce. */
@@ -195,14 +199,22 @@ header .btn-dark, header .btn-dark:visited, header .btn-dark:hover { color: var(
         flex-wrap: nowrap;
         justify-content: space-between;
         gap: 14px;
-        width: 100%;
+        align-self: stretch;
         font-size: 14px;
         overflow-x: auto;
-        padding: 6px 0 10px;
+        /* Room for focus outlines, which the scrolling would otherwise clip. */
+        margin: 0 -6px;
+        padding: 6px 6px 10px;
         white-space: nowrap;
         scrollbar-width: none;
     }
     .nav-links::-webkit-scrollbar { display: none; }
+}
+
+/* A sticky header could hide the focused element on short screens. */
+@media (max-height: 500px) {
+    header { position: static; }
+    html { scroll-padding-top: 0; }
 }
 footer {
     background: var(--color-ink);
