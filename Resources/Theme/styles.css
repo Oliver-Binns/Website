@@ -64,6 +64,12 @@ header :focus-visible, .skip-link:focus-visible { outline-color: var(--color-ink
 footer :focus-visible { outline-color: var(--color-accent); }
 main:focus { outline: none; }
 
+.site-title, .nav-links a, .hero-socials a, .app-link, .talk-body p:last-child a, .talks-all a, .post-link, .posts-all a, .footer-email, .footer-links a {
+    display: inline-block;
+    align-content: center;
+    min-height: 44px;
+}
+
 /* The text after the slash is what screen readers announce. */
 a[target="_blank"]:not(.pretty-link-container)::after,
 .pretty-link-title::after {
@@ -140,7 +146,7 @@ a[target="_blank"]:not(.pretty-link-container)::after,
 .experience-earlier-body p { margin: 12px 0 0; color: var(--color-text-soft); }
 
 .post-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--color-border); }
-.post-list li { padding: 16px 0; border-bottom: 1px solid var(--color-border); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.post-list li { padding: 8px 0; border-bottom: 1px solid var(--color-border); display: flex; flex-wrap: wrap; gap: 0 24px; justify-content: space-between; align-items: baseline; }
 .post-link, .post-link:visited, .post-link:hover { font-weight: 600; color: var(--color-text); text-decoration: underline; }
 .post-meta { color: var(--color-text-muted); font-size: 14px; }
 .posts-all { margin: 20px 0 0; font-weight: 600; }
@@ -184,7 +190,8 @@ header {
     gap: 12px;
 }
 .site-title { font-size: 27px; line-height: 1; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+.nav-links a { min-width: 44px; text-align: center; }
 header a:not(.btn), header a:not(.btn):visited, header a:not(.btn):hover { color: var(--color-ink); }
 header .btn-dark, header .btn-dark:visited, header .btn-dark:hover { color: var(--color-paper); }
 
@@ -192,19 +199,20 @@ header .btn-dark, header .btn-dark:visited, header .btn-dark:hover { color: var(
    second row, without "Get in touch" (it's in the footer). The links scroll
    sideways if a very narrow screen can't fit them. */
 @media (max-width: 720px) {
-    header { padding: 10px 0 0; }
-    .header-content { flex-direction: column; align-items: flex-start; gap: 4px; }
+    html { scroll-padding-top: 116px; }
+    header { padding: 0; }
+    .header-content { flex-direction: column; align-items: flex-start; gap: 0; }
     .header-content .btn { display: none; }
     .nav-links {
         flex-wrap: nowrap;
         justify-content: space-between;
-        gap: 14px;
+        gap: 4px;
         width: 100%;
         font-size: 14px;
         overflow-x: auto;
         /* Room for focus outlines, which the scrolling would otherwise clip. */
         margin: 0 -6px;
-        padding: 6px 6px 10px;
+        padding: 6px;
         white-space: nowrap;
         scrollbar-width: none;
     }
