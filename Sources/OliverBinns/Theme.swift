@@ -75,6 +75,9 @@ private struct OliverHTMLFactory: HTMLFactory {
                                         Paragraph(byline).class("post-byline")
                                     }
                                     item.content.body
+                                    if item.sectionID == .speaking {
+                                        TalkLinks(item: item)
+                                    }
                                 }
                                 .class("content")
                                 .class("post-content")

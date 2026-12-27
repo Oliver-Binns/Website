@@ -27,8 +27,11 @@ struct OliverBinns: Website {
         let linkText: String?
 
         // Speaking-only metadata (see `Content/speaking`): the venue, shown
-        // alongside the month and year from the item's `date`.
+        // alongside the month and year from the item's `date`, and links.
         let event: String?
+        let recording: String?
+        let slides: String?
+        let code: String?
 
         // Experience-only metadata (see `Content/experience`): the role's date
         // range, and whether it gets a card on the homepage.

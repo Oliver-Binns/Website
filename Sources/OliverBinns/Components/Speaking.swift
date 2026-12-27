@@ -47,9 +47,32 @@ private struct TalkCard: Component {
             }
             H3(item.title)
             Paragraph(item.eventAndMonth).class("talk-meta")
-            Div { item.body }.class("talk-body")
+            Div {
+                item.body
+                TalkLinks(item: item)
+            }.class("talk-body")
         }
         .class(isUpcoming ? "talk-card talk-card-featured" : "talk-card")
+    }
+}
+
+struct TalkLinks: Component {
+    let item: Item<OliverBinns>
+
+    private var links: [(title: String, url: String?)] {
+        [("Watch the talk", item.metadata.recording),
+         ("View the slides", item.metadata.slides),
+         ("View the sample code", item.metadata.code)]
+    }
+
+    var body: Component {
+        Div {
+            for link in links {
+                if let url = link.url {
+                    Link(link.title, about: item.title, url: url).linkTarget(.blank)
+                }
+            }
+        }.class("talk-links")
     }
 }
 
