@@ -48,6 +48,7 @@ struct OliverBinns: Website {
 try OliverBinns()
     .publish(using: [
         .installPlugin(.splash(withClassPrefix: "")),
+        .installPlugin(.focusableCodeBlocks),
         .installPlugin(.youtube()),
         .installPlugin(.links()),
         .installPlugin(.externalLinksInNewTab),
